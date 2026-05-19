@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@600;800&display=swap');
+
+:root {
+  --bg-color: #FDF7E4; /* Warm paper */
+  --text-main: #111111; 
+  --text-muted: #555555;
+  --primary: #FF5A5F; /* Vibrant Coral/Red */
+  --secondary: #2C2C2C; /* Almost black */
+  --accent: #FFC043; /* Bold Yellow */
+  --border: #111111;
+  --surface: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(var(--text-muted) 1px, transparent 0);
+  background-size: 40px 40px;
+  background-position: -19px -19px;
+  cursor: url("data:image/svg+xml;utf8,<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='8' fill='%23FF5A5F' stroke='%23111111' stroke-width='3'/></svg>") 12 12, auto;
+}
+
+a, button, input {
+  cursor: url("data:image/svg+xml;utf8,<svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='10' fill='%23FFC043' stroke='%23111111' stroke-width='3'/></svg>") 12 12, pointer !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Navbar Neo-Brutalism */
+.navbar {
+  padding: 1.25rem 0;
+  background: var(--surface);
+  border-bottom: 4px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 8px 0px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--accent);
+  padding: 0.2rem 1rem;
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0px var(--border);
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+
+.nav-logo:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-item {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nav-item:hover {
+  border-color: var(--primary);
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  padding: 0.5rem;
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0px var(--border);
+}
+
+.cart-icon:active {
+  box-shadow: 0px 0px 0px var(--border);
+  transform: translate(3px, 3px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--primary);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  border: 3px solid var(--border);
+  cursor: pointer;
+  gap: 0.5rem;
+  box-shadow: 5px 5px 0px var(--border);
+  transition: all 0.1s ease;
+}
+
+.btn:active {
+  box-shadow: 0px 0px 0px var(--border);
+  transform: translate(5px, 5px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  text-shadow: 1px 1px 0px #000;
+}
+
+.btn-primary:hover {
+  background-color: #FF3338;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+}
+
+/* Product Grid */
+.hero {
+  text-align: center;
+  padding: 6rem 0 4rem;
+  background: var(--accent);
+  border-bottom: 4px solid var(--border);
+  margin-bottom: 4rem;
+}
+
+.hero h1 {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  color: var(--surface);
+  text-shadow: 4px 4px 0px var(--border);
+  transform: rotate(-1deg);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 3rem;
+  padding: 2rem 0 6rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 4px solid var(--border);
+  box-shadow: 8px 8px 0px var(--border);
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--border);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  background-color: var(--bg-color);
+  border: 3px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  background: var(--accent);
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid var(--border);
+  align-self: flex-start;
+}
+
+.product-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--primary);
+  text-shadow: 1px 1px 0px #000;
+}
+
+/* Cart Page */
+.cart-container {
+  max-width: 800px;
+  margin: 4rem auto;
+  background: var(--surface);
+  border: 4px solid var(--border);
+  box-shadow: 12px 12px 0px var(--border);
+  padding: 3rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 3px dashed var(--border);
+}
+
+.cart-item-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 3px solid var(--border);
+}
+
+.cart-summary {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--accent);
+  border: 4px solid var(--border);
+  box-shadow: 6px 6px 0px var(--border);
+  text-align: right;
+}
+
+/* Forms */
+.auth-container {
+  max-width: 450px;
+  margin: 6rem auto;
+  padding: 3rem;
+  background: var(--surface);
+  border: 4px solid var(--border);
+  box-shadow: 12px 12px 0px var(--border);
+  text-align: center;
+}
+
+.input-field {
+  width: 100%;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--border);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--bg-color);
+  box-shadow: inset 4px 4px 0px rgba(0,0,0,0.05);
+}
+
+.input-field:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+/* Admin Dashboard */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 4px solid var(--border);
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 3px solid var(--border);
+  border-right: 3px solid var(--border);
+}
+
+.admin-table th {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  background: var(--accent);
+  font-size: 1.1rem;
+}
